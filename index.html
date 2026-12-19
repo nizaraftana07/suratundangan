@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan - Ilham &amp; Nila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Audio Latar (Ganti src dengan file mp3 atau link lagu Anda) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ornamen Floral SVG 4 Sudut -->
+  <svg class="floral-corner floral-tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 -10 C40 10, 80 40, 100 100 C40 80, 10 40, -10 -10Z" fill="#a9bed4" fill-opacity="0.45"/>
+    <circle cx="45" cy="40" r="28" fill="#c3d3e3" fill-opacity="0.65"/>
+    <circle cx="88" cy="28" r="20" fill="#e6c4cb" fill-opacity="0.65"/>
+    <circle cx="28" cy="88" r="22" fill="#e6c4cb" fill-opacity="0.55"/>
+    <circle cx="62" cy="65" r="14" fill="#6e86a0" fill-opacity="0.45"/>
+    <path d="M95 10 Q135 20 155 5" stroke="#6e86a0" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+    <path d="M10 95 Q20 135 5 155" stroke="#6e86a0" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+    <ellipse cx="122" cy="24" rx="14" ry="7" transform="rotate(-18 122 24)" fill="#8fa7c0" fill-opacity="0.45"/>
+    <ellipse cx="24" cy="122" rx="7" ry="14" transform="rotate(-18 24 122)" fill="#8fa7c0" fill-opacity="0.45"/>
+  </svg>
+  <svg class="floral-corner floral-tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 -10 C40 10, 80 40, 100 100 C40 80, 10 40, -10 -10Z" fill="#a9bed4" fill-opacity="0.45"/>
+    <circle cx="45" cy="40" r="28" fill="#c3d3e3" fill-opacity="0.65"/>
+    <circle cx="88" cy="28" r="20" fill="#e6c4cb" fill-opacity="0.65"/>
+    <circle cx="28" cy="88" r="22" fill="#e6c4cb" fill-opacity="0.55"/>
+    <circle cx="62" cy="65" r="14" fill="#6e86a0" fill-opacity="0.45"/>
+    <ellipse cx="122" cy="24" rx="14" ry="7" transform="rotate(-18 122 24)" fill="#8fa7c0" fill-opacity="0.45"/>
+  </svg>
+  <svg class="floral-corner floral-bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 -10 C40 10, 80 40, 100 100 C40 80, 10 40, -10 -10Z" fill="#a9bed4" fill-opacity="0.45"/>
+    <circle cx="45" cy="40" r="28" fill="#c3d3e3" fill-opacity="0.65"/>
+    <circle cx="88" cy="28" r="20" fill="#e6c4cb" fill-opacity="0.65"/>
+    <circle cx="28" cy="88" r="22" fill="#e6c4cb" fill-opacity="0.55"/>
+    <circle cx="62" cy="65" r="14" fill="#6e86a0" fill-opacity="0.45"/>
+  </svg>
+  <svg class="floral-corner floral-br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 -10 C40 10, 80 40, 100 100 C40 80, 10 40, -10 -10Z" fill="#a9bed4" fill-opacity="0.45"/>
+    <circle cx="45" cy="40" r="28" fill="#c3d3e3" fill-opacity="0.65"/>
+    <circle cx="88" cy="28" r="20" fill="#e6c4cb" fill-opacity="0.65"/>
+    <circle cx="28" cy="88" r="22" fill="#e6c4cb" fill-opacity="0.55"/>
+    <circle cx="62" cy="65" r="14" fill="#6e86a0" fill-opacity="0.45"/>
+  </svg>
+
+  <!-- Cover / Sampul Depan -->
+  <div id="cover">
+    <div class="cover-card">
+      <p class="cover-subtitle">Undangan Pernikahan</p>
+      <h1 class="cover-names font-script">Ilham &amp; Nila</h1>
+      <p class="cover-date">Senin, 28 Desember 2026</p>
+      <div class="guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guest-name">Tamu Undangan</strong>
+      </div>
+      <button id="open-btn" class="btn btn-primary" type="button">
+        Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- Isi Utama Undangan -->
+  <main>
+    <!-- Ayat Suci -->
+    <section class="card visible">
+      <p class="section-tag">QS. Ar-Rum: 21</p>
+      <div class="divider"></div>
+      <p class="quote-text">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya..."
+      </p>
+      <p class="quote-ref">(QS. Ar-Rum: 21)</p>
+    </section>
+
+    <!-- Mempelai -->
+    <section class="card">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <h2 class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+      </p>
+
+      <div class="couple-block">
+        <h3 class="couple-name">Ilham Miftahul Hoer, S.Pd</h3>
+        <p class="couple-parents">Putra dari Bapak Sutriyadi, S.Pd dan Ibu Sumiati, S.P</p>
+      </div>
+
+      <div class="amp">&amp;</div>
+
+      <div class="couple-block">
+        <h3 class="couple-name">Nila Kartika Dewi, S.Pd</h3>
+        <p class="couple-parents">Putri dari Bapak Lili Suali (Alm) dan Ibu Ade Hayati</p>
+      </div>
+    </section>
+
+    <!-- Hitung Mundur -->
+    <section class="card">
+      <p class="section-tag">Menuju Hari Bahagia</p>
+      <h2 class="section-title">Hitung Mundur</h2>
+      <p style="font-size: 0.9rem; color: var(--ink-muted);">Senin, 28 Desember 2026 &bull; Pukul 09.00 WIB</p>
+
+      <div class="countdown-grid" id="countdown">
+        <div class="count-box">
+          <div class="count-num" id="cd-days">00</div>
+          <div class="count-label">Hari</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-hours">00</div>
+          <div class="count-label">Jam</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-minutes">00</div>
+          <div class="count-label">Menit</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-seconds">00</div>
+          <div class="count-label">Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Acara & Google Maps -->
+    <section class="card">
+      <p class="section-tag">Save The Date</p>
+      <h2 class="section-title">Rangkaian Acara</h2>
+
+      <div class="event-grid">
+        <div class="event-box">
+          <h3>Akad Nikah</h3>
+          <p><strong>Senin, 28 Desember 2026</strong></p>
+          <p>Pukul 09.00 WIB</p>
+        </div>
+        <div class="event-box">
+          <h3>Resepsi</h3>
+          <p><strong>Senin, 28 Desember 2026</strong></p>
+          <p>Pukul 10.00 WIB s.d. Selesai</p>
+        </div>
+      </div>
+
+      <div class="maps-action">
+        <a id="maps-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Buka Lokasi di Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Tanda Kasih / 2 QRIS -->
+    <section class="card">
+      <p class="section-tag">Tanda Kasih</p>
+      <h2 class="section-title">Hadiah Digital</h2>
+      <p style="font-size: 0.9rem; color: var(--ink-muted);">
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, Anda dapat memindai QRIS di bawah ini:
+      </p>
+
+      <div class="qris-grid">
+        <!-- QRIS 1 -->
+        <div class="qris-card">
+          <h4>QRIS Mempelai Pria</h4>
+          <p class="qris-owner">Ilham Miftahul Hoer</p>
+          <div class="qris-img-wrap">
+            <img id="qris-img-1" src="qrisom.jpeg" alt="QRIS Ilham Miftahul Hoer" onclick="openZoom(this.src, 'QRIS - Ilham Miftahul Hoer')" />
+          </div>
+          <div class="qris-actions">
+            <button type="button" class="btn btn-outline" onclick="openZoom(document.getElementById('qris-img-1').src, 'QRIS - Ilham Miftahul Hoer')">Perbesar</button>
+            <a class="btn btn-primary" href="qris-ilham.jpg" download="QRIS-Ilham.jpg">Unduh</a>
+          </div>
+        </div>
+
+        <!-- QRIS 2 -->
+        <div class="qris-card">
+          <h4>QRIS Mempelai Wanita</h4>
+          <p class="qris-owner">Nila Kartika Dewi</p>
+          <div class="qris-img-wrap">
+            <img id="qris-img-2" src="qris-nila.jpg" alt="QRIS Nila Kartika Dewi" onclick="openZoom(this.src, 'QRIS - Nila Kartika Dewi')" />
+          </div>
+          <div class="qris-actions">
+            <button type="button" class="btn btn-outline" onclick="openZoom(document.getElementById('qris-img-2').src, 'QRIS - Nila Kartika Dewi')">Perbesar</button>
+            <a class="btn btn-primary" href="qris-nila.jpg" download="QRIS-Nila.jpg">Unduh</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="card">
+      <p class="closing-note">
+        Merupakan suatu kebahagiaan dan kehormatan tersendiri bagi kami sekeluarga, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa dan restu kepada kedua mempelai.
+      </p>
+      <h2 class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+      <div class="divider"></div>
+      <p style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--dusty-blue-dark); margin-top: 0.5rem;">
+        Hormat Kami,
+      </p>
+      <div class="hormat-kami">
+        <div>
+          <strong>Kel. Bapak Sutriyadi, S.Pd</strong><br />
+          &amp; Ibu Sumiati, S.P
+        </div>
+        <div>
+          <strong>Kel. Bapak Lili Suali (Alm)</strong><br />
+          &amp; Ibu Ade Hayati
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tombol Musik Mengambang -->
+  <button id="music-btn" type="button" aria-label="Putar atau jeda musik">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="2.5"></circle>
+      <path d="M12 3v3M12 18v3"></path>
+    </svg>
+  </button>
+
+  <!-- Modal Zoom QRIS -->
+  <div id="qris-modal" onclick="closeZoom()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h4 class="modal-title" id="modal-title">QRIS</h4>
+      <img id="modal-img" src="" alt="Preview QRIS" />
+      <button type="button" class="btn btn-primary" onclick="closeZoom()">Tutup</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
