@@ -1,5 +1,5 @@
 // === KONFIGURASI YANG BISA ANDA GANTI ===
-const MAPS_URL = "https://maps.google.com/?q=Cirebon"; // Ganti dengan link Google Maps lokasi acara
+const MAPS_URL = "https://maps.app.goo.gl/oUydJEp89GPJmk7T7?g_st=aw"; // Ganti dengan link Google Maps lokasi acara
 const TARGET_DATE = new Date("2026-12-28T09:00:00+07:00").getTime();
 
 // Terapkan link Google Maps
