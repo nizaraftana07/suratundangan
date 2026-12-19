@@ -1,15 +1,16 @@
 :root {
-  --bg-paper: #e4eaf1;
-  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-paper: #ececec;
+  --bg-card: rgba(255, 255, 255, 0.82);
   --dusty-blue: #6e86a0;
   --dusty-blue-light: #9ab3cd;
   --dusty-blue-dark: #2f4359;
-  --blush-pink: #dfafb9;
+  --blush-pink: #e5c6cc;
+  --gold-accent: #c7a96b;
   --ink-black: #141920;
   --ink-body: #2c3540;
   --ink-muted: #525f6e;
   --border-line: rgba(110, 134, 160, 0.35);
-  --shadow-card: 0 8px 26px rgba(20, 25, 32, 0.07);
+  --shadow-card: 0 8px 26px rgba(20, 25, 32, 0.06);
 }
 
 * {
@@ -27,16 +28,36 @@ body {
   min-height: 100vh;
   background-color: var(--bg-paper);
   background-image:
-    radial-gradient(circle at 0% 0%, rgba(124, 152, 182, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 100% 0%, rgba(124, 152, 182, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 50% 0%, rgba(223, 175, 186, 0.45) 0%, transparent 38%),
-    radial-gradient(circle at 0% 100%, rgba(124, 152, 182, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 100% 100%, rgba(124, 152, 182, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 50% 100%, rgba(223, 175, 186, 0.45) 0%, transparent 38%);
+    radial-gradient(ellipse at 50% 0%, rgba(154, 179, 205, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(154, 179, 205, 0.35) 0%, transparent 55%);
   background-attachment: fixed;
   color: var(--ink-body);
   line-height: 1.65;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Siluet pengantin cat air samar di tengah layar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("bg.jpg") center 58% / contain no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bingkai floral atas & bawah ala undangan cetak */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    inset 0 26px 40px -18px rgba(110, 134, 160, 0.28),
+    inset 0 -26px 40px -18px rgba(110, 134, 160, 0.28);
 }
 
 body.locked {
@@ -56,66 +77,72 @@ body.locked {
 /* Ornamen Floral Sudut + Animasi Goyang */
 .floral-corner {
   position: fixed;
-  width: 195px;
-  height: 195px;
+  width: 220px;
+  height: 220px;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.85;
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 10px rgba(47, 67, 89, 0.08));
 }
 
 .floral-tl {
   top: 0;
   left: 0;
   transform-origin: top left;
-  animation: swayTL 6s ease-in-out infinite;
+  animation: swayTL 6.5s ease-in-out infinite;
 }
 
 .floral-tr {
   top: 0;
   right: 0;
   transform-origin: top right;
-  animation: swayTR 6.5s ease-in-out infinite;
+  animation: swayTR 7s ease-in-out infinite;
 }
 
 .floral-bl {
   bottom: 0;
   left: 0;
   transform-origin: bottom left;
-  animation: swayBL 7s ease-in-out infinite;
+  animation: swayBL 7.2s ease-in-out infinite;
 }
 
 .floral-br {
   bottom: 0;
   right: 0;
   transform-origin: bottom right;
-  animation: swayBR 6.2s ease-in-out infinite;
+  animation: swayBR 6.8s ease-in-out infinite;
 }
 
 @keyframes swayTL {
   0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(3.5deg) scale(1.04); }
+  50% { transform: rotate(3deg) scale(1.03); }
 }
 
 @keyframes swayTR {
   0%, 100% { transform: scaleX(-1) rotate(0deg); }
-  50% { transform: scaleX(-1) rotate(3.5deg); }
+  50% { transform: scaleX(-1) rotate(3deg); }
 }
 
 @keyframes swayBL {
   0%, 100% { transform: scaleY(-1) rotate(0deg); }
-  50% { transform: scaleY(-1) rotate(-3.5deg); }
+  50% { transform: scaleY(-1) rotate(-3deg); }
 }
 
 @keyframes swayBR {
   0%, 100% { transform: scale(-1, -1) rotate(0deg); }
-  50% { transform: scale(-1, -1) rotate(3.5deg); }
+  50% { transform: scale(-1, -1) rotate(3deg); }
 }
 
 @media (max-width: 600px) {
   .floral-corner {
-    width: 125px;
-    height: 125px;
-    opacity: 0.7;
+    width: 138px;
+    height: 138px;
+    opacity: 0.85;
+  }
+
+  body::before {
+    background-size: cover;
+    opacity: 0.2;
   }
 }
 
@@ -132,18 +159,18 @@ body.locked {
   position: absolute;
   top: -30px;
   border-radius: 150% 0 150% 0;
-  opacity: 0.7;
+  opacity: 0.72;
   animation-name: fallPetal;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
 .petal.blue {
-  background: linear-gradient(135deg, #b8cce0, #8aa3bd);
+  background: linear-gradient(135deg, #b8cce0, #7c97b3);
 }
 
 .petal.pink {
-  background: linear-gradient(135deg, #f0d4da, #dfb4bd);
+  background: linear-gradient(135deg, #f3dce1, #dfb8c0);
 }
 
 @keyframes fallPetal {
@@ -170,10 +197,8 @@ body.locked {
   z-index: 1000;
   background-color: var(--bg-paper);
   background-image:
-    radial-gradient(circle at 0% 0%, rgba(124, 152, 182, 0.6) 0%, transparent 48%),
-    radial-gradient(circle at 100% 0%, rgba(124, 152, 182, 0.6) 0%, transparent 48%),
-    radial-gradient(circle at 0% 100%, rgba(223, 175, 186, 0.5) 0%, transparent 46%),
-    radial-gradient(circle at 100% 100%, rgba(223, 175, 186, 0.5) 0%, transparent 46%);
+    radial-gradient(circle at 50% 12%, rgba(154, 179, 205, 0.35), transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(229, 198, 204, 0.35), transparent 50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -183,6 +208,15 @@ body.locked {
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
+#cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("bg-pengantin.jpg") center / contain no-repeat;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 #cover.hide {
   opacity: 0;
   transform: translateY(-36px);
@@ -190,9 +224,9 @@ body.locked {
 }
 
 .cover-card {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(6px);
-  border: 1.5px solid var(--border-line);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(199, 169, 107, 0.55);
   border-radius: 18px;
   padding: 3rem 2rem;
   max-width: 430px;
@@ -204,7 +238,7 @@ body.locked {
 
 .cover-subtitle {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ink-black);
@@ -228,9 +262,9 @@ body.locked {
 }
 
 .guest-box {
-  border: 1.5px solid #96a2b0;
+  border: 1px solid rgba(110, 134, 160, 0.55);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72);
   padding: 0.75rem 1rem;
   margin: 0 auto 1.75rem;
   max-width: 300px;
@@ -303,8 +337,8 @@ main {
 
 section.card {
   background: var(--bg-card);
-  backdrop-filter: blur(5px);
-  border: 1.5px solid var(--border-line);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(199, 169, 107, 0.45);
   border-radius: 16px;
   padding: 2.4rem 1.85rem;
   margin-bottom: 1.5rem;
@@ -339,9 +373,9 @@ section.card.visible {
 }
 
 .divider {
-  width: 90px;
+  width: 110px;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--dusty-blue-light), var(--blush-pink), var(--dusty-blue-light), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-accent), var(--dusty-blue-light), var(--gold-accent), transparent);
   margin: 1rem auto 1.25rem;
 }
 
@@ -403,7 +437,7 @@ section.card.visible {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.8rem;
   font-weight: 600;
-  color: var(--ink-black);
+  color: var(--gold-accent);
   margin: 0.4rem 0;
 }
 
@@ -416,7 +450,7 @@ section.card.visible {
 }
 
 .count-box {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--border-line);
   border-radius: 10px;
   padding: 0.9rem 0.35rem;
@@ -455,7 +489,7 @@ section.card.visible {
 }
 
 .event-box {
-  background: rgba(244, 246, 249, 0.88);
+  background: rgba(244, 246, 249, 0.85);
   border: 1px solid var(--border-line);
   border-radius: 12px;
   padding: 1.4rem 1rem;
